@@ -6,6 +6,15 @@ __pycache__/
 # C extensions
 *.so
 
+# TIMSS data and derived files
+student_context8.csv
+schcontext8.csv
+studsch8.csv
+*.parquet
+*.csv
+data/
+.ipynb_checkpoints/
+
 # Distribution / packaging
 .Python
 build/
