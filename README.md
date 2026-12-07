@@ -171,7 +171,7 @@ This gives time order (clarity measured before the outcome) while the subject co
 1. **Strict exogeneity cannot be proven.** The cross-subject design reduces, but does not remove, feedback from achievement to perceived clarity. With two waves there is no lead-based test. Estimates should be read as within-student associations that approximate causal effects under a stated assumption.
 2. **Self-reported predictor.** Clarity is the student's perception. The student-by-wave effect removes general response style, but not subject-specific mood or performance effects.
 3. **Time-varying confounders.** A teacher or class change can affect both clarity and achievement; fixed effects do not remove it unless the change is shared across subjects.
-4. **Science comparability.** Korea used integrated science in both years and Sweden used separate science subjects in both years, while Jordan changed from integrated (2023) to separate (2024) (Fishbein et al., 2026). Science clarity for Sweden requires an aggregation rule, and Jordan may be usable only in sensitivity analyses.
+4. **Science comparability.** Korea used integrated science in both years and Sweden used separate science subjects in both years, while Jordan changed from integrated (2023) to separate (2024) (Fishbein et al., 2026). Sweden and Jordan were not included in the analysis.
 5. **Limited power in subgroups and interactions.** Two waves, three countries, and subgroup interactions limit precision, especially for any three-way interaction.
 6. **Within-student variation may be small.** Ceiling effects and stable perceptions can leave few students whose clarity changes.
 7. **Measurement error is amplified by differencing,** so coefficients may be attenuated.
