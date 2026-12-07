@@ -57,7 +57,7 @@ The policy reading is direct. If clarity gains raise achievement more for low-SE
 The other countries stay in this notebook's output for transparency and possible future replication.
 - **Link:** <https://timss2023.org/longitudinal/data>
 - **Files used:** student achievement and student context and school files (2023 and 2024 variables in one record).
-- **Existing pipeline:** [`To be added!`] notebooks `01_merge_and_rweights`, `02_multicountry_data_cleaning_imputation`, `03_fixed_effects_timss`. The Swedish sample in the current pipeline has 5,303 students `[UPDATE: confirm N per country after science variables are added]`.
+- **Existing pipeline:**  notebooks `01_merge_and_rweights`, `02_multicountry_data_cleaning_imputation`, `03_fixed_effects_timss`. 
 
 ### Variables
 
