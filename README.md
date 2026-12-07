@@ -46,6 +46,15 @@ The policy reading is direct. If clarity gains raise achievement more for low-SE
 
 - **Source:** TIMSS 2023 Longitudinal International Database (IEA / TIMSS & PIRLS International Study Center, Boston College). Students were assessed in Grade 8 (2023) and Grade 9 (2024) with the same achievement instruments, using booklets assigned so that students did not see the same items twice (Fishbein et al., 2026).
 - **Countries:** Jordan, Republic of Korea, Sweden (the three Grade 8–9 participants). Analyses run **separately by country**, because replicate-weight structures differ.
+
+> ### Scope decision: Korea only
+> Notebook 01 merges and weights all three TIMSS-L countries (Jordan, Korea, Sweden). **Only Korea is carried forward to the analysis.**
+
+> - **Jordan:** science instructional clarity is measured with the general science scale in 2023 but only with four separate subject scales in 2024 (the 2024 general scale is empty). The change in science clarity is therefore not comparable across waves.
+> - **Sweden:** science is taught as separate subjects in both years, so clarity and confidence can only be built as an average of four subject scales. That is a different instrument from the general math scale used for the cross-subject contrast, which weakens the math-versus-science comparison the design depends on.
+> - **Korea:** uses the same general science and math scales in both years, so the cross-subject contrast and the change over time are both measured consistently.
+
+The other countries stay in this notebook's output for transparency and possible future replication.
 - **Link:** <https://timss2023.org/longitudinal/data>
 - **Files used:** student achievement and student context and school files (2023 and 2024 variables in one record).
 - **Existing pipeline:** [`To be added!`] notebooks `01_merge_and_rweights`, `02_multicountry_data_cleaning_imputation`, `03_fixed_effects_timss`. The Swedish sample in the current pipeline has 5,303 students `[UPDATE: confirm N per country after science variables are added]`.
