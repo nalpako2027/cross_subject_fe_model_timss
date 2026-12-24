@@ -366,7 +366,7 @@ Data files (`.csv` and `.parquet` inputs) are created locally and are not part o
 ## 10. ⚠️ Limitations & Further Recommendations
 
 1. **The estimates are not experimental.** The design removes stable and shared confounders, but not subject-specific changes. For example, a new mathematics teacher can affect both clarity and achievement.
-2. **Strict exogeneity may not hold.** The feedback check suggests that past achievement influences later clarity. If so, M3 is biased downward and may hide a small positive effect. With only two years, this cannot be tested directly.
+2. **Strict exogeneity may not hold.** The feedback check suggests that past achievement influences later clarity. If so, M3 is biased downward and may hide a small positive effect. With only two-waves panel data, this cannot be tested directly.
 3. **Measurement error can hide an effect.** The mathematics–science clarity gap is almost unrelated from one year to the next (implied correlation of about 0.08), and differencing makes this kind of error worse (Griliches & Hausman, 1986). The result means that *no effect could be detected with these measures*, not that clarity has no effect.
 4. **Clarity is self-reported.** It reflects both the teaching and the student's perception.
 5. **Clarity has a ceiling.** The estimates come mainly from students below the scale maximum.
