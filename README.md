@@ -244,7 +244,7 @@ Y_{ist} = \beta\,C_{ist} + \gamma\,(C_{ist} \times SES_i) + \delta\,K_{ist} + \l
 | Check | Model | n | Estimate (SE) | 95% CI | p |
 |---|---|---:|---:|:---:|---:|
 | Without confidence | M1 Mathematics | 4,410 | 0.004 (0.009) | −0.014, 0.021 | .679 |
-| Without confidence | M1 Science | 4,410 | 0.038 (0.007) | 0.024, 0.052 | <.001 |
+| Without confidence | M1 Science | 4,410 | **0.038 (0.007)** | 0.024, 0.052 | <.001 |
 | Without confidence | M2 | 4,410 | **0.061 (0.010)** | 0.042, 0.080 | <.001 |
 | Without confidence | M3 | 4,410 | 0.003 (0.008) | −0.012, 0.019 | .679 |
 | Excluding students at the ceiling | M2 | 3,422 | 0.009 (0.010) | −0.010, 0.028 | .359 |
