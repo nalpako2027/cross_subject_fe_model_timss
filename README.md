@@ -46,7 +46,7 @@ This project shows a reusable way to separate these explanations: compare each u
 
 1. Build a student × subject × wave panel that handles plausible values, replicate weights and missing data together.
 2. Estimate a ladder of fixed-effects models and show what each added layer of control changes.
-3. Test the assumptions where possible, especially strict exogeneity, instead of taking them for granted.
+3. Test the assumptions where possible, especially strict exogeneity (Allison, 2009; Imai & Kim, 2019; Wooldridge, 2010), to judge how far the estimates support a causal interpretation.
 
 ---
 
