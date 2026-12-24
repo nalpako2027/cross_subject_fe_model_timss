@@ -25,7 +25,7 @@ Organizations often use ratings to judge the people who provide a service: emplo
 - **Confounding:** people who give higher ratings may differ in ability, motivation or resources.
 - **Reverse influence:** people who are already doing well may give higher ratings *because* they are doing well.
 
-This project shows a reusable way to separate these explanations: compare each unit with itself, remove everything it shares across two "products" (here, two school subjects), and then test whether past results predict later ratings.
+This project shows a reusable way to separate these explanations: compare each unit with itself, remove everything it shares across two "products" (here, achievement scores in two school subjects), and then test whether past results predict later ratings.
 
 ### Research questions
 
