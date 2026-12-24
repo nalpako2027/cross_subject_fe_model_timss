@@ -144,7 +144,7 @@ Y_{ist} = \beta\,C_{ist} + \gamma\,(C_{ist} \times SES_i) + \delta\,K_{ist} + \l
 
 *x* is the vector of shared covariates (SES, digital self-efficacy, educational expectations, school emphasis on academic success). They appear only in M1, because the cross-subject contrast removes anything a student shares across subjects.
 
-### 4.3 How the assumptions are handled
+### 4.3 Assumptions Check
 
 | Assumption | How it was checked | Result | Status |
 |---|---|---|---|
