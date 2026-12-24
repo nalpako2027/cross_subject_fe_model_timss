@@ -5,9 +5,7 @@
 
 # <center> ✨ Separating Signal from Reverse Influence in Self-Reported Ratings: Within-Student Evidence on Perceived Instructional Clarity and Learning (TIMSS 2023 Longitudinal, Grades 8–9, Republic of Korea) </center>
 
-## **Status:** 🔍 Final review in progress.
-
-📄 Read the [two-page executive summary](Executive_Summary.pdf).
+📄 Read the [2-page Executive Summary](Executive_Summary.pdf).
 ---
 
 ## 1. 📝 Summary
