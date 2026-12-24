@@ -410,6 +410,12 @@ The license covers the code only. The TIMSS data belong to IEA and follow IEA's 
 
 ---
 
-## 13. 👤 Author / Attribution
+---
+
+## 13. 🤖 AI Use Statement
+
+I used Claude (Anthropic), including Claude Opus 5.6, to explore research design options and to support the analysis, code checking, interpretation of results, and drafting of the documentation, including this README and the executive summary. I reviewed and verified the code, results and text, made the necessary changes, and take full responsibility for the content. The research questions, study design, and all final statistical decisions, are my own.
+
+## 14. 👤 Author / Attribution
 
 Orhan KAPLAN, PhD
