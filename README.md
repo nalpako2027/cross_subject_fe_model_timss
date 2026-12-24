@@ -18,7 +18,7 @@ This project asks whether students who perceive clearer instruction in a subject
 
 ## 2. 🎯 Objectives
 
-### Business case and motivation
+### Business Case and Motivation
 
 Organizations often use ratings to judge the people who provide a service: employees rate managers, customers rate support teams, students rate teachers. A positive link between ratings and results is easy to misread, for two reasons:
 
@@ -27,7 +27,7 @@ Organizations often use ratings to judge the people who provide a service: emplo
 
 This project shows a reusable way to separate these explanations: compare each unit with itself, remove everything it shares across two "products" (here, achievement scores in two school subjects), and then test whether past results predict later ratings.
 
-### Research questions
+### Research Questions
 
 | # | Question |
 |---|----------|
@@ -42,7 +42,7 @@ This project shows a reusable way to separate these explanations: compare each u
 | **H1.** Within-student gains in perceived clarity are positively associated with achievement growth in the same subject. | Not supported |
 | **H2.** The association is larger for lower-SES students, following the argument that school characteristics can moderate the SES–achievement relation (Gustafsson et al., 2018). | Not supported |
 
-### Technical goals
+### Technical Goals
 
 1. Build a student × subject × wave panel that handles plausible values, replicate weights and missing data together.
 2. Estimate a ladder of fixed-effects models and show what each added layer of control changes.
@@ -66,7 +66,7 @@ This project shows a reusable way to separate these explanations: compare each u
 | Sweden | 5,303 | No |
 | **Total merged** | **16,764** | |
 
-### Scope decision: Korea only
+### Scope Decision: Korea Data only
 
 Notebook 01 merges and weights all three Grade 8–9 countries. Only Korea is carried forward, because the design needs clarity to be measured in the same way across subjects *and* across years.
 
@@ -90,7 +90,7 @@ Notebook 01 merges and weights all three Grade 8–9 countries. Only Korea is ca
 | Control, M1 only | School emphasis on academic success | `BCBGEAS` / `BCBLGEAS` | 2.90 / 16.85 |
 | Design | Student weight, jackknife zone and replicate | `TOTWGT`, `JKZONE`, `JKREP` | 0 / 0 |
 
-### Filtering and preparation
+### Filtering and Preparation
 
 - No Korean student was dropped. Three cases with extreme multivariate distances in 2024 were kept, because no clear gap separated them from the rest.
 - Special missing codes were recoded, and missing values were imputed (Section 4.1).
@@ -107,7 +107,7 @@ Notebook 01 merges and weights all three Grade 8–9 countries. Only Korea is ca
 3. **Reshape (notebooks 02 and 03).** Build a student × subject × wave stack with four rows per student (17,640 rows per imputed dataset).
 4. **Estimate and combine (notebook 03).** Fit every model on 25 imputed datasets × 5 plausible values with the total student weight. Sampling variance comes from the replicate weights (Fishbein et al., 2024). Results are combined with nested multiple-imputation rules (Rubin, 2003; Weirich et al., 2014).
 
-### 4.2 Specification ladder
+### 4.2 Specifications
 
 Each model removes more of the possible confounding than a simple comparison between students. In the equations, *i* is the student, *s* the subject and *t* the year. *Y* is achievement, *C* is perceived clarity, *K* is confidence, and *SES* is baseline (2023) SES. Δ means 2024 minus 2023. A **gap** is mathematics minus science for the same student. In every model, β is the clarity effect (RQ1) and γ shows whether it differs by SES (RQ2). A fixed baseline trait such as SES can still be used as a moderator in fixed-effects models, because its interaction with clarity varies within students (Allison, 2009). The cross-subject comparison follows Dee (2005), Schwerdt and Wuppermann (2011) and Lavy (2015).
 
@@ -170,7 +170,7 @@ Y_{ist} = \beta\,C_{ist} + \gamma\,(C_{ist} \times SES_i) + \delta\,K_{ist} + \l
 
 ## 5. 📊 Key Findings & Model Performance
 
-### 5.1 Descriptive results
+### 5.1 Descriptive Results
 
 **Table 1. Achievement and perceived clarity by SES group (weighted means)**
 
@@ -206,7 +206,7 @@ Y_{ist} = \beta\,C_{ist} + \gamma\,(C_{ist} \times SES_i) + \delta\,K_{ist} + \l
 
 *Figure 5. Mean achievement by SES group, with 95% confidence intervals.*
 
-### 5.2 Main models (RQ1 and RQ2)
+### 5.2 Main Models (RQ1 and RQ2)
 
 **Table 2. Effect of perceived clarity on achievement, in SD units (n = 4,410)**
 
@@ -230,7 +230,7 @@ Y_{ist} = \beta\,C_{ist} + \gamma\,(C_{ist} \times SES_i) + \delta\,K_{ist} + \l
 
 *Figure 7. Effect of clarity across the range of baseline SES (M2 and M3).*
 
-### 5.3 Alternative explanations (RQ3)
+### 5.3 Alternative Explanations (RQ3)
 
 **Table 3. Feedback check: does the 2023 achievement gap predict the change in the clarity gap?**
 
@@ -239,7 +239,7 @@ Y_{ist} = \beta\,C_{ist} + \gamma\,(C_{ist} \times SES_i) + \delta\,K_{ist} + \l
 | Without controlling the 2023 clarity gap | 0.052 (0.052) | −0.050, 0.154 | .321 |
 | Controlling the 2023 clarity gap | **0.164 (0.039)** | 0.087, 0.241 | <.001 |
 
-**Table 4. Robustness checks**
+**Table 4. Robustness Checks**
 
 | Check | Model | n | Estimate (SE) | 95% CI | p |
 |---|---|---:|---:|:---:|---:|
