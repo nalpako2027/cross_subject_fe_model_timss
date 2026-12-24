@@ -262,7 +262,7 @@ Y_{ist} = \beta\,C_{ist} + \gamma\,(C_{ist} \times SES_i) + \delta\,K_{ist} + \l
 The first two answers come from this study. The third is a possible extension to other settings, not a finding.
 
 - **Do higher clarity ratings go with better later performance, and is the gain largest for the least-advantaged group?**
-  Not in these data. The estimate is near zero for all SES levels.
+  Not in these data. The estimate is near zero for all SES levels. One explanation is that instructional clarity itself contributes little to later performance. Another, equally plausible, is that student ratings do not fully capture how clear the instruction actually is. If this gap is wider among lower-SES students, a larger benefit for this group could remain hidden. Separating these explanations calls for additional measures of clarity, such as classroom observation, expert-scored lesson videos, or student ratings paired with teachers' own ratings.
 - **Can ratings serve as a leading indicator of future performance?**
   Perceived clarity behaves more like a *lagging* indicator: it appears to follow past achievement more than it predicts future learning. Student ratings should not be used alone, or for high-stakes decisions, to judge teachers. They work better next to classroom observation and achievement growth.
 - **How could the same design transfer to an employee, customer or store panel?**
@@ -270,26 +270,37 @@ The first two answers come from this study. The third is a possible extension to
 
 **What this does not mean:** clear teaching may still matter. The study tests students' *perceptions* of clarity, not clarity itself.
 
+### Business Implications
+
+These findings come from education, but the same risk may exist wherever people rate those who serve them. A customer whose problem was solved, or an employee who was just promoted, may give a higher rating because of that outcome. 
+ 
+Ratings also raise a question of **construct validity**: whether a measure represents the construct it is meant to represent (Shadish, Cook, & Campbell, 2002). A customer's rating captures *perceived* service quality, which is not the same construct as the quality of the service itself. Relying on ratings as the only measure adds **mono-method bias**, because the result then partly reflects the rating method and not only the service. The same distinction applies to product ratings. 
+
+Organizations that use ratings to evaluate people could take five steps:
+
+- **Do not rely on ratings alone.** Pair them with evidence the rater does not control, such as quality-scored support calls, mystery shopper visits, or customer retention.
+- **Use the average rating from others served by the same person,** so that one person's good or bad outcome has little influence.
+- **Compare perspectives.** A large gap between a manager's self-rating and the team's rating is a reason to look closer, not proof that either is right.
+- **Use alternative measurement and evaluation methods.** Score specific behaviors with a standard rubric, collect ratings before the outcome is known, and, where possible, test a change such as manager coaching with a randomized pilot (A/B test).
+- **Check for reverse causality before using a rating as a performance metric.** Test whether past results predict later ratings, and measure growth from each person's own starting point.
 ---
 
 ## 7. ⚙️ Requirements
 
 Python with the packages below.
 
-| Package | Version | Used for |
-|---|---|---|
-| Python | 3.13.9 | |
-| pandas | 2.3.3 | Data handling |
-| numpy | 2.3.5 | Batched weighted least squares |
-| pyarrow | 21.0.0 | Reading and writing Parquet files |
-| scikit-learn | 1.7.2 | PMM donor search, robust outlier detection |
-| scipy | 1.16.3 | Statistical distributions |
-| statsmodels | 0.14.5 | Weighted descriptive statistics |
-| matplotlib | 3.10.6 | Figures |
-| seaborn | 0.13.2 | Figures |
-| adjustText | 1.4.0 | Labels in the influx–outflux plot |
-| tabulate | 0.9.0 | Printed tables |
-| jupyter | 1.1.1 | Running the notebooks |
+![Python](https://img.shields.io/badge/Python-3.13.9-blue?logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-2.3.3-blue?logo=pandas&logoColor=white)
+![numpy](https://img.shields.io/badge/numpy-2.3.5-blue?logo=numpy&logoColor=white)
+![pyarrow](https://img.shields.io/badge/pyarrow-21.0.0-blue)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.7.2-blue?logo=scikitlearn&logoColor=white)
+![scipy](https://img.shields.io/badge/scipy-1.16.3-blue?logo=scipy&logoColor=white)
+![statsmodels](https://img.shields.io/badge/statsmodels-0.14.5-blue)
+![matplotlib](https://img.shields.io/badge/matplotlib-3.10.6-blue)
+![seaborn](https://img.shields.io/badge/seaborn-0.13.2-blue)
+![adjustText](https://img.shields.io/badge/adjustText-1.4.0-blue)
+![tabulate](https://img.shields.io/badge/tabulate-0.9.0-blue)
+![jupyter](https://img.shields.io/badge/jupyter-1.1.1-blue?logo=jupyter&logoColor=white)
 
 The IEA IDB Analyzer is also needed to prepare the raw files.
 
@@ -397,6 +408,7 @@ Data files (`.csv` and `.parquet` inputs) are created locally and are not part o
 **Substantive literature**
 
 - Gustafsson, J.-E., Nilsen, T., & Hansen, K. Y. (2018). School characteristics moderating the relation between student socio-economic status and mathematics achievement in grade 8: Evidence from 50 countries in TIMSS 2011. *Studies in Educational Evaluation, 57*, 16–30. https://doi.org/10.1016/j.stueduc.2016.09.004
+- Shadish, W. R., Cook, T. D., & Campbell, D. T. (2002). *Experimental and quasi-experimental designs for generalized causal inference*. Houghton Mifflin.
 
 The full reference lists are at the end of notebooks 02 and 03.
 
