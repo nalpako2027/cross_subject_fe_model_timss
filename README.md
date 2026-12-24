@@ -2,6 +2,7 @@
 
 ## **Status:** 🔍 Final review in progress.
 
+📄 Read the [two-page executive summary](Executive_Summary.pdf).
 ---
 
 ## 1. 📝 Summary
