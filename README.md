@@ -302,6 +302,10 @@ Python with the packages below.
 ![tabulate](https://img.shields.io/badge/tabulate-0.9.0-blue)
 ![jupyter](https://img.shields.io/badge/jupyter-1.1.1-blue?logo=jupyter&logoColor=white)
 
+
+**Package notes:** pyarrow reads and writes the Parquet data files. scikit-learn supports the imputation (nearest-neighbor donor search) and outlier detection, and statsmodels computes the weighted descriptive statistics. adjustText positions the labels in the influx–outflux plot, and tabulate formats the printed tables. The fixed-effects models use custom NumPy code, because standard packages do not combine replicate weights, plausible values and multiple imputation.
+
+
 The IEA IDB Analyzer is also needed to prepare the raw files.
 
 ---
