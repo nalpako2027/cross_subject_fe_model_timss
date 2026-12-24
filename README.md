@@ -109,6 +109,9 @@ Notebook 01 merges and weights all three Grade 8–9 countries. Only Korea is ca
 
 ### 4.2 Specifications
 
+**Why a cross-subject design?** Following the same student over time removes stable traits, but not things that change from one year to the next, such as motivation, home circumstances, or conditions on the test day. Because these can affect both clarity ratings and achievement, the observed link between the two may not be causal, or may be only partly causal. The cross-subject design addresses this by comparing mathematics and science within the same student and year: anything that affects both subjects equally cancels out. Between-subject variation has been used in the same way with TIMSS data to control for unobserved student traits in research on teaching practices (Schwerdt & Wuppermann, 2011). This makes the key causal assumption, that no omitted factor drives both clarity and achievement, more plausible. This design does not guarantee causality though. The main remaining threats are influences specific to one subject, such as a new mathematics teacher, and feedback from achievement to later ratings.
+
+
 Each model removes more of the possible confounding than a simple comparison between students. In the equations, *i* is the student, *s* the subject and *t* the year. *Y* is achievement, *C* is perceived clarity, *K* is confidence, and *SES* is baseline (2023) SES. Δ means 2024 minus 2023. A **gap** is mathematics minus science for the same student. In every model, β is the clarity effect (RQ1) and γ shows whether it differs by SES (RQ2). A fixed baseline trait such as SES can still be used as a moderator in fixed-effects models, because its interaction with clarity varies within students (Allison, 2009). The cross-subject comparison follows Dee (2005), Schwerdt and Wuppermann (2011) and Lavy (2015).
 
 | Model | Comparison | What it removes | What can still bias it |
