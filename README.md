@@ -12,7 +12,7 @@
 
 This project asks whether students who perceive clearer instruction in a subject also learn more in that subject over one school year, and whether this differs by socioeconomic status (SES). It follows 4,410 Korean students from Grade 8 (2023) to Grade 9 (2024) and compares each student with themselves, across years and across mathematics and science.
 
-**Main result:** perceived clarity shows no robust link to learning gains, and SES does not change this. Instead, students later rate instruction as clearer in the subject where they were already doing better. This suggests, but does not prove, that ratings partly reflect past achievement.
+**Main result:** perceived clarity shows no robust link to learning gains, and SES does not change this. Instead, students later rate instruction as clearer in the subject where they were already doing better. This suggests that ratings partly reflect past achievement.
 
 ---
 
