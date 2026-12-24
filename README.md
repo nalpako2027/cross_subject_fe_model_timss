@@ -299,11 +299,11 @@ The IEA IDB Analyzer is also needed to prepare the raw files.
 
 ## 8. ▶️ How to Reproduce
 
-1. **Clone the repository and install the packages.** `[UPDATE: replace REPO-NAME]`
+1. **Clone the repository and install the packages.** `cross_subject_fe_model_timss`
 
    ```bash
-   git clone https://github.com/nalpako2027/REPO-NAME.git
-   cd REPO-NAME
+   git clone https://github.com/nalpako2027/cross_subject_fe_model_timss.git
+   cd cross_subject_fe_model_timss
    pip install pandas numpy pyarrow scikit-learn scipy statsmodels matplotlib seaborn adjustText tabulate jupyter
    ```
 
@@ -405,7 +405,7 @@ The full reference lists are at the end of notebooks 02 and 03.
 
 `[UPDATE: add a LICENSE file to the repository, then replace the repository name in the badge]`
 
-![License](https://img.shields.io/github/license/nalpako2027/REPO-NAME?style=for-the-badge)
+![License](https://img.shields.io/github/license/nalpako2027/cross_subject_fe_model_timss?style=for-the-badge)
 
 The license covers the code only. The TIMSS data belong to IEA and follow IEA's terms of use.
 
