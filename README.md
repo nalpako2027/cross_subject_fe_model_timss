@@ -1,12 +1,14 @@
-# <center> ✨ Clearer Instruction, Bigger Learning Gains? Student Fixed-Effects Evidence on SES Differences from Two-Wave Multi-country Panel Data (TIMSS 2023 Longitudinal, Grades 8-9) </center>
+# <center> ✨ Separating Signal from Reverse Influence in Self-Reported Ratings: Within-Student Evidence on Perceived Instructional Clarity and Learning (TIMSS 2023 Longitudinal, Grades 8–9, Republic of Korea) </center>
 
-## ** ⚠️ Status: Research Plan (pre-analysis draft)** ⚠️
+## **Status:** 🔍 Final review in progress.
 
 ---
 
 ## 1. 📝 Summary
 
-This project estimates how changes in students' perceived instructional clarity relate to changes in their mathematics and science achievement over one school year, and whether that relationship differs by socioeconomic status (SES). It uses the TIMSS 2023 Longitudinal panel (Grade 8 → Grade 9) with student fixed-effects (first-difference) models, plus a cross-subject comparison, to get closer to causal estimates than cross-sectional studies allow.
+This project asks whether students who perceive clearer instruction in a subject also learn more in that subject over one school year, and whether this differs by socioeconomic status (SES). It follows 4,410 Korean students from Grade 8 (2023) to Grade 9 (2024) and compares each student with themselves, across years and across mathematics and science.
+
+**Main result:** perceived clarity shows no robust link to learning, and SES does not change this. Instead, students later rate instruction as clearer in the subject where they were already doing better. This suggests, but does not prove, that ratings partly reflect past achievement.
 
 ---
 
@@ -14,69 +16,81 @@ This project estimates how changes in students' perceived instructional clarity 
 
 ### Business case and motivation
 
-Organizations constantly ask a version of the same question: *does better guidance (coaching, onboarding, manager clarity, customer-success support) improve performance, and for whom?* The naive answer is confounded, because the people who receive better guidance usually differ in ability, motivation, and resources. This project shows a reusable analytical pattern for that problem: **compare each unit with itself**, remove everything stable about the unit, and then remove shocks shared across its two "products" (here, two school subjects). The same design applies to employee, customer, or store-level panel data, for example one employee under two managers, or one customer using two product lines.
+Organizations often use ratings to judge the people who provide a service: employees rate managers, customers rate support teams, students rate teachers. A positive link between ratings and results is easy to misread, for two reasons:
 
-The policy reading is direct. If clarity gains raise achievement more for low-SES students, improving instructional clarity is an equity lever that is cheaper than structural reform.
+- **Confounding:** people who give higher ratings may differ in ability, motivation or resources.
+- **Reverse influence:** people who are already doing well may give higher ratings *because* they are doing well.
+
+This project shows a reusable way to separate these explanations: compare each unit with itself, remove everything it shares across two "products" (here, two school subjects), and then test whether past results predict later ratings.
 
 ### Research questions
 
-| # | Question | Predictor | Outcome | Moderator |
-|---|----------|-----------|---------|-----------|
-| RQ1 | Within students, are gains in perceived instructional clarity in a subject associated with larger achievement growth in that subject? | Change in perceived instructional clarity (math, science) | Change in achievement (math, science) | none |
-| RQ2 | Is that association stronger for lower-SES students? | Same as RQ1 | Same as RQ1 | Baseline (2023) SES |
-| RQ3 | Does the association differ across Jordan, Korea, and Sweden? | Same as RQ1 | Same as RQ1 | Country (separate models) |
-| RQ4 | Does 2023 clarity predict 2024 achievement beyond 2023 achievement (temporal ordering)? | 2023 instructional clarity | 2024 achievement | Baseline SES |
-| Exploratory | Does baseline digital self-efficacy change the SES pattern in RQ2? | Same as RQ1 | Same as RQ1 | Baseline SES × baseline digital self-efficacy |
+| # | Question |
+|---|----------|
+| RQ1 | Do students who perceive clearer instruction in a subject learn more in that subject between Grade 8 and Grade 9? |
+| RQ2 | Does the clarity–achievement relationship differ by students' home educational resources (SES)? |
+| RQ3 | Does the result hold up when we account for three alternative explanations: (a) achievement influencing how clear students perceive the instruction, rather than the reverse; (b) students' confidence in the subject; and (c) many students giving the highest possible clarity rating? |
 
 ### Hypotheses
 
-- **H1.** Within-student clarity gains are positively associated with achievement growth in the same subject.
-- **H2.** The association is larger for lower-SES students, following the argument that instructional quality can have differential effects by SES (Gustafsson et al., 2018).
-- **H3 (exploratory).** Digital self-efficacy is not assumed to moderate clarity effects; it is tested as exploratory because theory is thin and its distribution shows ceiling effects at Grade 8 (see References).
+| Hypothesis | Result |
+|---|---|
+| **H1.** Within-student gains in perceived clarity are positively associated with achievement growth in the same subject. | Not supported |
+| **H2.** The association is larger for lower-SES students, following the argument that school characteristics can moderate the SES–achievement relation (Gustafsson et al., 2018). | Not supported |
 
 ### Technical goals
 
-1. Build a student × subject × wave panel from TIMSS-L, with plausible values and replicate weights handled correctly and missing data imputed and diagnosed using my MICE-PMM diagnostics package: [A Diagnostics Package for Multiple Imputation by Chained Equations (using PMM)](https://github.com/nalpako2027/mice_imputation_diagnostics_helper.git).
-2. Estimate a ladder of fixed-effects specifications and report what each added layer of control changes.
-3. State, test where possible, and bound the strict exogeneity assumption instead of assuming it.
+1. Build a student × subject × wave panel that handles plausible values, replicate weights and missing data together.
+2. Estimate a ladder of fixed-effects models and show what each added layer of control changes.
+3. Test the assumptions where possible, especially strict exogeneity, instead of taking them for granted.
 
 ---
 
 ## 3. 📂 Dataset
 
-- **Source:** TIMSS 2023 Longitudinal International Database (IEA / TIMSS & PIRLS International Study Center, Boston College). Students were assessed in Grade 8 (2023) and Grade 9 (2024) with the same achievement instruments, using booklets assigned so that students did not see the same items twice (Fishbein et al., 2026).
-- **Countries:** Jordan, Republic of Korea, Sweden (the three Grade 8–9 participants). Analyses run **separately by country**, because replicate-weight structures differ.
-
-> ### Scope decision: Korea only
-> Notebook 01 merges and weights all three TIMSS-L countries (Jordan, Korea, Sweden). **Only Korea is carried forward to the analysis.**
-
-> - **Jordan:** science instructional clarity is measured with the general science scale in 2023 but only with four separate subject scales in 2024 (the 2024 general scale is empty). The change in science clarity is therefore not comparable across waves.
-> - **Sweden:** science is taught as separate subjects in both years, so clarity and confidence can only be built as an average of four subject scales. That is a different instrument from the general math scale used for the cross-subject contrast, which weakens the math-versus-science comparison the design depends on.
-> - **Korea:** uses the same general science and math scales in both years, so the cross-subject contrast and the change over time are both measured consistently.
-
-The other countries stay in this notebook's output for transparency and possible future replication.
+- **Source:** TIMSS 2023 Longitudinal International Database (IEA / TIMSS & PIRLS International Study Center, Boston College; Fishbein et al., 2026). The same students were assessed in Grade 8 (2023) and Grade 9 (2024).
 - **Link:** <https://timss2023.org/longitudinal/data>
-- **Files used:** student achievement and student context and school files (2023 and 2024 variables in one record).
-- **Existing pipeline:**  notebooks `01_merge_and_rweights`, `02_multicountry_data_cleaning_imputation`, `03_fixed_effects_timss`. 
+- **Files used:** student context (with achievement) and school context files, merged in notebook 01.
+- **Data availability:** the data are free to download but are not included in this repository, because redistribution requires IEA's permission.
+
+### Sample
+
+| Country | Students | Used in the analysis |
+|---|---:|---|
+| Jordan | 7,051 | No |
+| Republic of Korea | 4,410 | **Yes** |
+| Sweden | 5,303 | No |
+| **Total merged** | **16,764** | |
+
+### Scope decision: Korea only
+
+Notebook 01 merges and weights all three Grade 8–9 countries. Only Korea is carried forward, because the design needs clarity to be measured in the same way across subjects *and* across years.
+
+- **Jordan:** science clarity uses one general science scale in 2023 but four separate subject scales in 2024, so the change is not comparable.
+- **Sweden:** science is taught and measured as separate subjects in both years, so science clarity is not the same type of measure as mathematics clarity.
+- **Korea:** uses the same general mathematics and science scales in both years.
 
 ### Variables
 
-| Role | Construct | Variable(s) | Notes |
-|------|-----------|-------------|-------|
-| Outcome | Math achievement | 2023: `BSMMAT11–15`; 2024: `BSMMAT21–25`; change: `BSMCHG01–05` | Five plausible values per wave; use the official change PVs for change models |
-| Outcome | Science achievement | 2023: `BSSSCI11–15`; 2024: `BSSSCI21–25`; change: `BSSCHG01–05` | Same handling as math |
-| Predictor | Perceived instructional clarity, math lessons | `<codebook name, 2023 and 2024>` | Rasch scale score on a common cross-wave scale (per technical report) |
-| Predictor | Perceived instructional clarity, science lessons | `<codebook name, 2023 and 2024>` | **Cross-country comparability differs; see Limitations** |
-| Moderator | SES | baseline 2023 `ses` (from existing pipeline) | Time-invariant by construction |
-| Moderator (exploratory) | Digital self-efficacy | baseline 2023 `digseff` | Used only as a time-invariant moderator |
-| Controls | Liking, confidence, and disorderly behavior, per subject | `<codebook names>` | Subject-specific; verify availability for science |
-| Design | Sampling weights | `TOTWGT`; JK2 replicate weights | Defined per country |
+| Role | Construct | TIMSS variable (2023 / 2024) | Missing % (2023 / 2024) |
+|---|---|---|---|
+| Outcome | Mathematics achievement (5 plausible values) | `BSMMAT11–15` / `BSMMAT21–25` | 0 / 0 |
+| Outcome | Science achievement (5 plausible values) | `BSSSCI11–15` / `BSSSCI21–25` | 0 / 0 |
+| Predictor | Perceived instructional clarity, mathematics | `BSBGICM` / `BSBLGICM` | 3.85 / 9.93 |
+| Predictor | Perceived instructional clarity, science | `BSBGICS` / `BSBLGICS` | 3.99 / 10.09 |
+| Moderator (2023 value) and M1 control (change) | SES: home educational resources scale | `BSBGHER` / `BSBLGHER` | 3.70 / 9.75 |
+| Control, all models | Confidence in mathematics | `BSBGSCM` / `BSBLGSCM` | 4.60 / 10.61 |
+| Control, all models | Confidence in science | `BSBGSCS` / `BSBLGSCS` | 5.01 / 10.52 |
+| Control, M1 only | Digital self-efficacy | `BSBGSEC` / `BSBLGSEC` | 3.81 / 9.82 |
+| Control, M1 only | Educational expectations | `BSBG07` / `BSBLG07` | 3.99 / 9.93 |
+| Control, M1 only | School emphasis on academic success | `BCBGEAS` / `BCBLGEAS` | 2.90 / 16.85 |
+| Design | Student weight, jackknife zone and replicate | `TOTWGT`, `JKZONE`, `JKREP` | 0 / 0 |
 
 ### Filtering and preparation
 
-- Keep students with valid achievement and clarity data in **both subjects and both waves**; report attrition by SES.
-- Standardize clarity per subject using a **pooled-wave mean and SD**, so that wave-to-wave change is preserved.
-- Missing data handled with the MICE-PMM pipeline, with a complete-case sensitivity check (see Limitations).
+- No Korean student was dropped. Three cases with extreme multivariate distances in 2024 were kept, because no clear gap separated them from the rest.
+- Special missing codes were recoded, and missing values were imputed (Section 4.1).
+- Achievement, clarity and confidence were standardized within subject, **pooled across both years**, so the growth from Grade 8 to Grade 9 is preserved. Coefficients read as the SD change in achievement per 1 SD of clarity.
 
 ---
 
@@ -84,141 +98,319 @@ The other countries stay in this notebook's output for transparency and possible
 
 ### 4.1 Pipeline
 
-1. Merge and weight (notebook 01); clean and impute (notebook 02); add science clarity and science achievement.
-2. Reshape to long format: one row per **student × subject × wave** (up to four rows per student).
-3. Standardize predictors as above; keep SES and digital self-efficacy at their 2023 values.
-4. Estimate the specification ladder below for each country, each plausible value, and each imputed dataset; combine with Rubin's rules and replicate-weight variance.
+1. **Merge and weight (notebook 01).** Merge student and school files, check the merge, and generate jackknife (JRR) replicate weights separately for each country.
+2. **Clean and impute (notebook 02).** Impute missing values in wide format with multiple imputation by chained equations and predictive mean matching (MICE-PMM), so that each year can inform the other (van Buuren, 2018). Settings: 25 imputed datasets, 10 burn-in iterations, 5 donors. The largest number recommended by von Hippel's (2020) rule was 8. The function is available as a separate package: [mice_imputation_diagnostics_helper](https://github.com/nalpako2027/mice_imputation_diagnostics_helper).
+3. **Reshape (notebooks 02 and 03).** Build a student × subject × wave stack with four rows per student (17,640 rows per imputed dataset).
+4. **Estimate and combine (notebook 03).** Fit every model on 25 imputed datasets × 5 plausible values with the total student weight. Sampling variance comes from the replicate weights (Fishbein et al., 2024). Results are combined with nested multiple-imputation rules (Rubin, 2003; Weirich et al., 2014).
+
+<!-- [UPDATE] Optional figure from notebook 02 (trace plots or observed vs. imputed densities). Notebook 02 does not save its figures yet. After saving one, use:
+![Imputation diagnostics](figures/YOUR_FILE_NAME.png)
+-->
 
 ### 4.2 Specification ladder
 
-Let *i* be a student, *s* ∈ {math, science}, *t* ∈ {2023, 2024}; *A* is achievement, *C* is perceived clarity, *S_i* is baseline SES, and Δ means 2024 minus 2023.
+Each model removes more of the possible confounding than a simple comparison between students. In the equations, *i* is the student, *s* the subject and *t* the year. *Y* is achievement, *C* is perceived clarity, *K* is confidence, and *SES* is baseline (2023) SES. Δ means 2024 minus 2023. A **gap** is mathematics minus science for the same student. In every model, β is the clarity effect (RQ1) and γ shows whether it differs by SES (RQ2). A fixed baseline trait such as SES can still be used as a moderator in fixed-effects models, because its interaction with clarity varies within students (Allison, 2009). The cross-subject comparison follows Dee (2005), Schwerdt and Wuppermann (2011) and Lavy (2015).
 
-**M1, within student-subject, first-difference model** ("does a change in clarity predict a change in achievement?")
+| Model | Comparison | What it removes | What can still bias it |
+|---|---|---|---|
+| **M1** First difference, by subject | The same student and subject, 2024 vs. 2023 | Stable student traits in that subject | Anything that changes over time, beyond the controls |
+| **M2** Cross-subject | The same student and year, mathematics vs. science | Everything shared across subjects in a year (ability, effort, home, school, test day) | Subject-specific factors, such as a lasting preference for mathematics |
+| **M3** Double difference (**main model**) | The change in the student's mathematics–science gap | Everything in M2, plus stable student × subject differences | Subject-specific changes; feedback from achievement to clarity |
+| **M4** Lagged cross-subject | The 2023 clarity gap and the 2024 achievement gap | Shared shocks; clarity is measured before the outcome | Selection on the 2023 achievement gap |
 
-$$\Delta A_{is} = \beta\,\Delta C_{is} + \delta\,(\Delta C_{is}\times S_i) + \theta\,S_i + \tau_s + \varepsilon_{is}$$
+**M1, first difference within each subject**
 
-Differencing removes everything stable about the student and the student's stable subject-specific traits. With two waves, fixed effects and first differences are equivalent. The term θ·S_i lets growth differ by SES, so the interaction is not credited with differential trends. τ_s captures average growth by subject.
+```math
+\Delta Y_{is} = \tau + \beta\,\Delta C_{is} + \gamma\,(\Delta C_{is} \times SES_i) + \delta\,\Delta K_{is} + \theta\,SES_i + \Delta x_i'\pi + \varepsilon_{is}
+```
 
-**M2, cross-subject model** ("is the subject taught more clearly the subject where the student does better?")
+**M2, cross-subject model with student × wave fixed effects**
 
-$$A_{ist} = \beta\,C_{ist} + \delta\,(C_{ist}\times S_i) + \alpha_{it} + \mu_{st} + \varepsilon_{ist}$$
+```math
+Y_{ist} = \beta\,C_{ist} + \gamma\,(C_{ist} \times SES_i) + \delta\,K_{ist} + \lambda_{st} + (SES_i \times \lambda_{st}) + \alpha_{it} + \varepsilon_{ist}
+```
 
-The student-by-wave effect α_it removes ability, motivation, family background, school, mood, response style, and any wave-specific shock shared across subjects. Identification comes only from the math-versus-science contrast within a student and wave. μ_st absorbs subject-by-wave differences, such as a change in how the science scale is built.
+**M3, double difference**
 
-**M3, double-difference model** (strictest; the preferred estimate if variation permits)
+```math
+\Delta(Y_{iM} - Y_{iS}) = \tau + \beta\,\Delta(C_{iM} - C_{iS}) + \gamma\,[\Delta(C_{iM} - C_{iS}) \times SES_i] + \delta\,\Delta(K_{iM} - K_{iS}) + \theta\,SES_i + \varepsilon_i
+```
 
-$$\Delta\big(A_{i,\text{math}}-A_{i,\text{sci}}\big)=\beta\,\Delta\big(C_{i,\text{math}}-C_{i,\text{sci}}\big)+\delta\,(\cdots\times S_i)+\varepsilon_i$$
+**M4, lagged cross-subject model**
 
-This removes student-by-wave shocks and stable student-by-subject traits together. It asks whether a student whose math lessons became clearer *relative to* science also grew more in math *relative to* science.
+```math
+(Y_{iM} - Y_{iS})_{2024} = \tau + \beta\,(C_{iM} - C_{iS})_{2023} + \gamma\,[(C_{iM} - C_{iS})_{2023} \times SES_i] + \rho\,(Y_{iM} - Y_{iS})_{2023} + \delta\,(K_{iM} - K_{iS})_{2023} + \theta\,SES_i + \varepsilon_i
+```
 
-**Decision rule:** report M1, M2, and M3 side by side; use M3 as the headline estimate if the within-student variation check (Table below) shows enough usable change, otherwise M2 and M1 with the limitation stated.
-
-**M4, robustness: temporal ordering (RQ4).** Cross-subject, lagged form:
-
-$$A_{i,\text{math},2024}-A_{i,\text{sci},2024}=\rho\,(A_{i,\text{math},2023}-A_{i,\text{sci},2023})+\beta\,(C_{i,\text{math},2023}-C_{i,\text{sci},2023})+\varepsilon_i$$
-
-This gives time order (clarity measured before the outcome) while the subject contrast still removes stable student traits. The usual dynamic-panel bias (Nickell, 1981) concerns lagged outcomes combined with fixed effects over time; this form uses a subject contrast instead, but it is not formally established in the literature `[UPDATE: validate with a methodologist]`.
+*x* is the vector of shared covariates (SES, digital self-efficacy, educational expectations, school emphasis on academic success). They appear only in M1, because the cross-subject contrast removes anything a student shares across subjects.
 
 ### 4.3 How the assumptions are handled
 
-| Assumption | Why it can fail here | Handling |
-|---|---|---|
-| **Strict exogeneity**: Clarity ratings must be unrelated to past, present, and future achievement shocks, conditional on the student effect (Wooldridge, 2010) | A student who has a bad term in math may rate math lessons as less clear (feedback / reverse causality); self-reports share method variance | (1) Design: the subject contrast removes shared moods and shocks (Clotfelter et al., 2010; Rivkin & Schiman, 2015). (2) Feedback check: test whether 2023 subject achievement gaps predict the *change* in the clarity gap; a significant result is reported as evidence of feedback. (3) Alternative predictor: leave-one-out classmate mean of clarity if class identifiers are available in both waves (one student's shock barely moves a class mean). (4) Subject-specific controls (liking, confidence, disorderly behavior). (5) Results are presented as estimates that are causal under a stated, partly tested assumption, not as proven effects. The standard lead-of-regressor test needs three waves and is not possible with two. |
-| **Sufficient within-person variation** | FE uses only students whose clarity changes; ceiling effects shrink it | Report the within-student SD of Δclarity and share of students with non-zero change, by country and SES group, before estimation |
-| **No time-varying omitted confounders** | A new teacher or class change can move clarity and achievement together | Not removable by FE; cross-subject contrast helps only if the shock is shared across subjects. Sensitivity analysis and explicit limitation |
-| **Common subject trends** | Math and science may grow at different rates for reasons unrelated to clarity | Subject effects (τ_s, μ_st); SES-specific growth terms (θ·S_i); sensitivity adding baseline achievement |
-| **Linearity and additivity** | Clarity effects may be non-linear | Re-estimate with categories of clarity change (decrease, none, increase) |
-| **Classical measurement error** | First-differencing amplifies attenuation bias because signal falls faster than noise (Griliches & Hausman, 1986) | Use Rasch scale scores, report reliability, and interpret coefficients as conservative lower bounds |
-| **Error structure and inference** | Students are clustered in schools; T = 2 allows no test of serial correlation | Design-based variance with JK2 replicate weights (TIMSS procedure); where model-based, cluster at school level (Abadie et al., 2023) |
-| **Plausible values** | A single score is not a valid individual measure | Run each model with all five plausible values; combine with Rubin's rules; use official change PVs. The user guide states PVs are valid as outcomes in analysis but not as individual growth measures (Fishbein et al., 2026) |
-| **Missing data** | Imputing one wave from the other pulls values together and shrinks the change FE relies on (van Buuren, 2018; Rubin, 1987) | Complete-case sensitivity analysis; report imputation diagnostics |
-| **Scale comparability across waves and subjects** | Science questionnaires differ by country (see Limitations) | Country-specific models; subject-by-wave effects; sensitivity with the integrated-science countries only |
+| Assumption | How it was checked | Result | Status |
+|---|---|---|---|
+| Linear clarity term | Residual plots for M3 | Bin means stay near zero | Satisfied |
+| Constant residual variance | Residual plots for M3 | Even spread, no funnel shape | Satisfied |
+| Approximately normal residuals | Q-Q plot for M3 | Skewness −0.08, excess kurtosis 0.30 | Satisfied |
+| Clustered sample design | JRR replicate weights | Built into the standard errors | Addressed by design |
+| Equal clarity effect in both subjects | Clarity × mathematics term in M2 | −0.001 | Satisfied |
+| No distortion from the clarity ceiling | Students at the ceiling excluded | Estimates unchanged | Satisfied |
+| **Strict exogeneity**: past achievement does not change later clarity (Wooldridge, 2010; Imai & Kim, 2019) | Feedback check (Section 5) | 0.164 SD when 2023 clarity is controlled | **Not clearly satisfied** |
+
+![Figure 9. Residual diagnostics for the main model (M3)](figures/fig9_residuals_m3.png)
+
+*Figure 9. Residual diagnostics for M3 (imputed dataset 1, plausible value 1).*
 
 ### 4.4 Reporting
 
-- Effect sizes in standard-deviation units with confidence intervals; interaction plots by SES.
-- Multiple-testing caution for the exploratory digital self-efficacy moderator; reported as exploratory.
-- A reproducible specification table so a reader can see what each fixed-effects layer changes.
+- Effects are reported in standard deviation units with 95% confidence intervals.
+- All four models are shown side by side. M3 is the main estimate because it is the most demanding within-student model.
+- Every model is also estimated without confidence (except M4), because confidence may itself be an outcome of clear instruction and so a "bad control" (Angrist & Pischke, 2009).
 
 ---
 
 ## 5. 📊 Key Findings & Model Performance
 
+> ⚠️ **`[UPDATE]` Standard errors, confidence intervals and p-values in this section are provisional.** TIMSS 2023 uses two jackknife replicates per sampling zone, and the current notebooks generate one. The sampling part of the standard errors is therefore too small, by a factor of about √2. Coefficients and means are not affected. Rerun notebooks 01–03 with both replicates, update the tables and figures, and delete this note.
 
+### 5.1 Descriptive results
 
-## 6. 🧩 Business Questions & Key Insights
+**Table 1. Achievement and perceived clarity by SES group (weighted means)**
 
-- Does improving the clarity of guidance raise performance, and is the gain largest for the least-advantaged group? 
-- Which signals can serve as a leading indicator of future performance, and how much of that signal is explained by reverse causality? 
-- How would the same within-unit, cross-product design transfer to an employee, customer, or store panel? 
+| SES group | Math 2023 | Math 2024 | Gain | Science 2023 | Science 2024 | Gain | Math clarity 2023 / 2024 | Science clarity 2023 / 2024 |
+|---|---:|---:|---:|---:|---:|---:|:---:|:---:|
+| Low | 543.0 | 553.6 | +10.6 | 503.6 | 511.4 | +7.8 | 9.86 / 9.98 | 9.89 / 9.94 |
+| Medium | 600.1 | 609.5 | +9.3 | 547.8 | 556.6 | +8.8 | 10.15 / 10.29 | 10.02 / 10.14 |
+| High | 632.0 | 636.6 | +4.6 | 576.0 | 583.8 | +7.9 | 10.34 / 10.36 | 10.26 / 10.20 |
+| **All students** | **595.6** | **603.6** | **+8.0** | **545.5** | **553.7** | **+8.2** | **10.13 / 10.23** | **10.07 / 10.11** |
 
-## 7. ⚙️ Requirements
+- **Achievement depends strongly on SES.** High-SES students score 83–89 points higher in mathematics and about 72 points higher in science.
+- **Perceived clarity depends only weakly on SES.** The gap is less than half a scale point.
+- **Many students give the highest clarity rating.** About 28–33% are at the scale maximum in each year. In at least one subject, 27.1% of high-SES and 18.5% of low-SES students are at the maximum in *both* years.
+- **Clarity relates weakly to achievement even before any controls** (correlations below 0.2). Confidence relates more strongly (about 0.36 to 0.50).
 
+![Figure 1. Perceived instructional clarity by SES group](figures/fig1_clarity_kde_by_ses.png)
 
+*Figure 1. Distribution of perceived clarity by SES group. The dashed line is the scale maximum.*
 
-## 8. ▶️ How to Reproduce
+![Figure 2. Mathematics and science clarity by SES group](figures/fig2_clarity_violin_by_ses.png)
 
+*Figure 2. Mathematics and science clarity compared within each SES group.*
 
+![Figure 3. Correlations among the analysis variables](figures/fig3_correlations.png)
 
-## 9. 🗂️ Project Structure
+*Figure 3. Weighted correlations among the analysis variables, 2023 and 2024.*
 
+![Figure 4. Mean perceived clarity by SES group](figures/fig4_clarity_means_by_ses.png)
 
+*Figure 4. Mean perceived clarity by SES group, with 95% confidence intervals.*
+
+![Figure 5. Mean achievement by SES group](figures/fig5_achievement_means_by_ses.png)
+
+*Figure 5. Mean achievement by SES group, with 95% confidence intervals.*
+
+### 5.2 Main models (RQ1 and RQ2)
+
+**Table 2. Effect of perceived clarity on achievement, in SD units (n = 4,410)**
+
+| Model | Clarity β (SE) | 95% CI | p | Clarity × SES γ (SE) | p |
+|---|---:|:---:|---:|---:|---:|
+| M1 First difference: mathematics | 0.003 (0.007) | −0.010, 0.016 | .669 | 0.002 (0.007) | .775 |
+| M1 First difference: science | **0.036 (0.005)** | 0.025, 0.046 | <.001 | −0.001 (0.005) | .880 |
+| M2 Cross-subject | 0.011 (0.007) | −0.002, 0.024 | .089 | −0.003 (0.007) | .604 |
+| **M3 Double difference (main)** | −0.001 (0.007) | −0.015, 0.012 | .834 | 0.000 (0.006) | .975 |
+| M4 Lagged cross-subject | 0.004 (0.011) | −0.018, 0.026 | .717 | −0.005 (0.007) | .417 |
+
+- **RQ1: no robust effect of perceived clarity on learning.** The only significant estimate is M1 for science, the model that leaves the most confounding in. It shrinks to near zero once the cross-subject design removes what a student shares across subjects.
+- **RQ2: no difference by SES.** The interaction is near zero in every model.
+- **In practical terms,** moving a student from the 25th to the 75th percentile of perceived clarity (about 1.35 SD) goes with essentially no change in achievement in M3. The upper end of the current interval implies at most about 1.6 TIMSS points in mathematics `[UPDATE]`.
+
+![Figure 6. Clarity estimates across models](figures/fig6_coefficient_plot.png)
+
+*Figure 6. Clarity and clarity × SES estimates across the main and robustness models.*
+
+![Figure 7. Marginal effect of clarity by SES](figures/fig7_marginal_effect_by_ses.png)
+
+*Figure 7. Effect of clarity across the range of baseline SES (M2 and M3).*
+
+### 5.3 Alternative explanations (RQ3)
+
+**Table 3. Feedback check: does the 2023 achievement gap predict the change in the clarity gap?**
+
+| Version | Estimate (SE) | 95% CI | p |
+|---|---:|:---:|---:|
+| Without controlling the 2023 clarity gap | 0.052 (0.045) | −0.036, 0.140 | .249 |
+| Controlling the 2023 clarity gap | **0.164 (0.034)** | 0.097, 0.231 | <.001 |
+
+**Table 4. Robustness checks**
+
+| Check | Model | n | Estimate (SE) | 95% CI | p |
+|---|---|---:|---:|:---:|---:|
+| Without confidence | M1 Mathematics | 4,410 | 0.004 (0.007) | −0.010, 0.017 | .591 |
+| Without confidence | M1 Science | 4,410 | 0.038 (0.005) | 0.027, 0.048 | <.001 |
+| Without confidence | M2 | 4,410 | **0.061 (0.008)** | 0.046, 0.076 | <.001 |
+| Without confidence | M3 | 4,410 | 0.003 (0.007) | −0.010, 0.016 | .624 |
+| Excluding students at the ceiling | M2 | 3,422 | 0.009 (0.007) | −0.005, 0.023 | .227 |
+| Excluding students at the ceiling | M3 | 3,422 | 0.000 (0.007) | −0.013, 0.013 | .998 |
+| Equal effect in both subjects (clarity × mathematics) | M2 | 4,410 | −0.001 (0.009) | −0.018, 0.017 | .951 |
+
+- **(a) Reverse influence: suggestive evidence.** Among students with the same 2023 clarity gap, those who did better in one subject later rated its instruction as clearer. The evidence is not conclusive, because the uncontrolled estimate is not significant and the 2023 clarity gap is a noisy control.
+- **(b) Confidence: overlaps with clarity.** Without confidence, the M2 estimate rises from 0.011 to 0.061, but M3 stays at zero. The M2 increase therefore likely reflects a stable view of oneself as "a math person" or "a science person".
+- **(c) Ceiling: does not explain the result.** Excluding the 988 students at the maximum in both years in at least one subject does not change the conclusions.
 
 ---
 
-## 10. ⚠️ Limitations & Further Recommendations (preliminary)
+## 6. 🧩 Business Questions & Key Insights
 
-1. **Strict exogeneity cannot be proven.** The cross-subject design reduces, but does not remove, feedback from achievement to perceived clarity. With two waves there is no lead-based test. Estimates should be read as within-student associations that approximate causal effects under a stated assumption.
-2. **Self-reported predictor.** Clarity is the student's perception. The student-by-wave effect removes general response style, but not subject-specific mood or performance effects.
-3. **Time-varying confounders.** A teacher or class change can affect both clarity and achievement; fixed effects do not remove it unless the change is shared across subjects.
-4. **Science comparability.** Korea used integrated science in both years and Sweden used separate science subjects in both years, while Jordan changed from integrated (2023) to separate (2024) (Fishbein et al., 2026). Sweden and Jordan were not included in the analysis.
-5. **Limited power in subgroups and interactions.** Two waves, three countries, and subgroup interactions limit precision, especially for any three-way interaction.
-6. **Within-student variation may be small.** Ceiling effects and stable perceptions can leave few students whose clarity changes.
-7. **Measurement error is amplified by differencing,** so coefficients may be attenuated.
-8. **Imputation effects.** Wide-format MICE may shrink within-student change; mitigated by the complete-case check.
-9. **Joint scaling of achievement.** Achievement was estimated jointly across both years using context information from both waves, which may build some correlation between changes in achievement and changes in context scales (Fishbein et al., 2025) `[UPDATE: confirm details in the technical report]`.
-10. **External validity.** Three countries and one school year; results may not transfer to other systems or to private-sector settings.
+The first two answers come from this study. The third is a possible extension to other settings, not a finding.
 
-**Further recommendations:** replicate on the Grade 4–5 cohort (nine countries) to test generalization; add a third wave if one becomes available, which would allow a lead-based exogeneity test; examine teacher change as an alternative, more external predictor using the student–teacher linkage files.
+- **Do higher clarity ratings go with better later performance, and is the gain largest for the least-advantaged group?**
+  Not in these data. The estimate is near zero for all SES levels.
+- **Can ratings serve as a leading indicator of future performance?**
+  Perceived clarity behaves more like a *lagging* indicator: it appears to follow past achievement more than it predicts future learning. Student ratings should not be used alone, or for high-stakes decisions, to judge teachers. They work better next to classroom observation and achievement growth.
+- **How could the same design transfer to an employee, customer or store panel?**
+  Any panel with two outcomes per unit could use it, for example one employee rated on two projects, or one customer using two product lines. Before a rating is used as a performance metric, the feedback check offers a simple test: do past results predict later ratings?
+
+**What this does not mean:** clear teaching may still matter. The study tests students' *perceptions* of clarity, not clarity itself.
+
+---
+
+## 7. ⚙️ Requirements
+
+Python with the packages below. `[UPDATE: confirm the versions with pip freeze]`
+
+| Package | Version | Used for |
+|---|---|---|
+| Python | 3.13.9 | |
+| pandas | 2.3.3 | Data handling |
+| numpy | 2.3.5 | Batched weighted least squares |
+| pyarrow | 21.0.0 | Reading and writing Parquet files |
+| scikit-learn | 1.7.2 | PMM donor search, robust outlier detection |
+| scipy | `[UPDATE]` | Statistical distributions |
+| statsmodels | `[UPDATE]` | Weighted descriptive statistics |
+| matplotlib | 3.10.6 | Figures |
+| seaborn | 0.13.2 | Figures |
+| adjustText | `[UPDATE]` | Labels in the influx–outflux plot |
+| tabulate | `[UPDATE]` | Printed tables |
+| jupyter | `[UPDATE]` | Running the notebooks |
+
+The IEA IDB Analyzer is also needed to prepare the raw files.
+
+---
+
+## 8. ▶️ How to Reproduce
+
+1. **Clone the repository and install the packages.** `[UPDATE: replace REPO-NAME]`
+
+   ```bash
+   git clone https://github.com/nalpako2027/REPO-NAME.git
+   cd REPO-NAME
+   pip install pandas numpy pyarrow scikit-learn scipy statsmodels matplotlib seaborn adjustText tabulate jupyter
+   ```
+
+2. **Download the data.** Get the Grades 8–9 files from <https://timss2023.org/longitudinal/data>.
+3. **Prepare the input files.** Use the IEA IDB Analyzer to combine the student context files and the school context files for Jordan, Korea and Sweden. Save them as `student_context8.csv` and `schcontext8.csv` in the same folder as the notebooks.
+4. **Run the notebooks in order.**
+
+| Step | Notebook | Input | Output |
+|---|---|---|---|
+| 1 | `01_merge_and_rweights.ipynb` | `student_context8.csv`, `schcontext8.csv` | `data_korea_rweights.parquet` (also Jordan and Sweden) |
+| 2 | `02_multicountry_data_cleaning_imputation.ipynb` | `data_korea_rweights.parquet` | `timss_imp_panel_korea.parquet` |
+| 3 | `03_cross_subject_fixed_effects.ipynb` | `timss_imp_panel_korea.parquet` | `results/` and `figures/` |
+
+The imputation uses a fixed random seed (1234).
+
+---
+
+## 9. 🗂️ Project Structure
+
+```text
+.
+├── README.md
+├── 01_merge_and_rweights.ipynb                     # Merge files, replicate weights, scope decision
+├── 02_multicountry_data_cleaning_imputation.ipynb  # Clean, impute (MICE-PMM), reshape to panel (Korea)
+├── 03_cross_subject_fixed_effects.ipynb            # Models M1–M4, assumption and robustness checks
+├── figures/
+│   ├── fig1_clarity_kde_by_ses.png
+│   ├── fig2_clarity_violin_by_ses.png
+│   ├── fig3_correlations.png
+│   ├── fig4_clarity_means_by_ses.png
+│   ├── fig5_achievement_means_by_ses.png
+│   ├── fig6_coefficient_plot.png
+│   ├── fig7_marginal_effect_by_ses.png
+│   └── fig9_residuals_m3.png
+└── results/
+    ├── model_results.csv                           # Key coefficients from all models
+    └── [UPDATE: name of the full table].csv        # All coefficients from all models
+```
+
+Data files (`.csv` and `.parquet` inputs) are created locally and are not part of the repository.
+
+---
+
+## 10. ⚠️ Limitations & Further Recommendations
+
+1. **The estimates are not experimental.** The design removes stable and shared confounders, but not subject-specific changes. For example, a new mathematics teacher can affect both clarity and achievement.
+2. **Strict exogeneity may not hold.** The feedback check suggests that past achievement influences later clarity. If so, M3 is biased downward and may hide a small positive effect. With only two years, this cannot be tested directly.
+3. **Measurement error can hide an effect.** The mathematics–science clarity gap is almost unrelated from one year to the next (implied correlation of about 0.08), and differencing makes this kind of error worse (Griliches & Hausman, 1986). The result means that *no effect could be detected with these measures*, not that clarity has no effect.
+4. **Clarity is self-reported.** It reflects both the teaching and the student's perception.
+5. **Clarity has a ceiling.** The estimates come mainly from students below the scale maximum.
+6. **The imputation model is approximate.** It uses only the first plausible value, imputes the school variable at the student level (this affects only M1), and assumes data are missing at random. The plausible values are also the same in every imputed dataset, so the nested combining rules are an approximation.
+7. **Achievement was scaled jointly.** TIMSS estimated achievement for both years together, using questionnaire information from both years (Fishbein et al., 2025). This may create some correlation between changes in achievement and changes in the context scales.
+8. **One country, one school year.** The results may not apply to other school systems or to workplaces. Students who did not take part in both years are not represented.
+
+**Further recommendations**
+
+- Repeat the analysis with the Grades 4–5 cohort.
+- Use the average clarity rating of a student's classmates instead of the student's own rating, if class identifiers are available in both years.
+- Compare student ratings with other measures of teaching, such as classroom observation.
+- Add a third year if one becomes available, which would allow a direct test of strict exogeneity.
 
 ---
 
 ## 11. 📚 References
 
-
 **Data and documentation**
-- Fishbein, B., Taneva, M., & Kowolik, K. (2026). *TIMSS 2023 Longitudinal user guide for the international database*. Boston College, TIMSS & PIRLS International Study Center. https://timss2023.org/longitudinal/data
-- Fishbein, B., et al. (2025). *TIMSS 2023 Longitudinal technical report*. Boston College, TIMSS & PIRLS International Study Center. https://timss2023.org/wp-content/uploads/methods/T23L_TechnicalReport.pdf
-- von Davier, M., et al. (2025). *TIMSS 2023 Longitudinal international results in mathematics and science*. Boston College. https://timss2023.org/longitudinal/results/
 
-**Fixed-effects design and cross-subject identification**
-- Clotfelter, C. T., Ladd, H. F., & Vigdor, J. L. (2010). Teacher credentials and student achievement in high school: A cross-subject analysis with student fixed effects. *Journal of Human Resources, 45*(3), 655–681.
-- Rivkin, S. G., & Schiman, J. C. (2015). Instruction time, classroom quality, and academic achievement. *Economic Journal, 125*(588), F425–F448.
-- Wedel, K. (2021). Instruction time and student achievement: The moderating role of teacher qualifications. *Economics of Education Review*.
-- Bietenbeck, J. (2014). Teaching practices and cognitive skills. *Labour Economics, 30*, 143–153.
+- Fishbein, B., et al. (2025). *TIMSS 2023 Longitudinal technical report*. TIMSS & PIRLS International Study Center, Boston College. https://timss2023.org/wp-content/uploads/methods/T23L_TechnicalReport.pdf
+- Fishbein, B., Siegel, P., Atasever, U., Cooney, D., & Gonzalez, G. (2024). Standard error estimation in TIMSS. In M. von Davier, B. Fishbein, & A. Kennedy (Eds.), *TIMSS 2023 technical report (Methods and procedures)*. TIMSS & PIRLS International Study Center, Boston College. https://doi.org/10.6017/lse.tpisc.timss.rs6950
+- Fishbein, B., Taneva, M., & Kowolik, K. (2026). *TIMSS 2023 Longitudinal user guide for the international database*. TIMSS & PIRLS International Study Center, Boston College. https://timss2023.org/longitudinal/data
 
-**Panel-data assumptions and inference**
-- Wooldridge, J. M. (2010). *Econometric analysis of cross section and panel data* (2nd ed.). MIT Press.
-- Allison, P. D. (2009). *Fixed effects regression models*. SAGE.
+**Fixed-effects and cross-subject design**
+
+- Allison, P. D. (2009). *Fixed effects regression models*. SAGE. https://doi.org/10.4135/9781412993869
+- Angrist, J. D., & Pischke, J.-S. (2009). *Mostly harmless econometrics: An empiricist's companion*. Princeton University Press.
+- Dee, T. S. (2005). A teacher like me: Does race, ethnicity, or gender matter? *American Economic Review, 95*(2), 158–165.
 - Griliches, Z., & Hausman, J. A. (1986). Errors in variables in panel data. *Journal of Econometrics, 31*(1), 93–118.
-- Nickell, S. (1981). Biases in dynamic models with fixed effects. *Econometrica, 49*(6), 1417–1426.
-- Abadie, A., Athey, S., Imbens, G. W., & Wooldridge, J. M. (2023). When should you adjust standard errors for clustering? *Quarterly Journal of Economics, 138*(1), 1–35.
+- Imai, K., & Kim, I. S. (2019). When should we use unit fixed effects regression models for causal inference with longitudinal data? *American Journal of Political Science, 63*(2), 467–490.
+- Lavy, V. (2015). Do differences in schools' instruction time explain international achievement gaps? Evidence from developed and developing countries. *The Economic Journal, 125*(588), F397–F424. https://doi.org/10.1111/ecoj.12233
+- Schwerdt, G., & Wuppermann, A. C. (2011). Is traditional teaching really all that bad? A within-student between-subject approach. *Economics of Education Review, 30*(2), 365–379. https://doi.org/10.1016/j.econedurev.2010.11.005
+- Wooldridge, J. M. (2010). *Econometric analysis of cross section and panel data* (2nd ed.). MIT Press.
 
-**Missing data**
-- Rubin, D. B. (1987). *Multiple imputation for nonresponse in surveys*. Wiley.
-- van Buuren, S. (2018). *Flexible imputation of missing data* (2nd ed.). CRC Press.
+**Missing data and combining rules**
 
-**Substantive literature (instructional clarity, SES, digital self-efficacy)**
-- Gustafsson, J.-E., Nilsen, T., & Hansen, K. Y. (2018). School characteristics moderating the relation between student socio-economic status and mathematics achievement in grade 8. Evidence from 50 countries in TIMSS 2011. Studies in Educational Evaluation, 57, 16–30. https://doi.org/10.1016/j.stueduc.2016.09.004
-- Patsis, P., Yang Hansen, K., & Klapp, A. (2026). The role of instructional quality in explaining socioeconomic disparities in mathematics achievement: A multilevel structural equation modeling of Swedish TIMSS 2019 data. *Large-scale Assessments in Education*. https://link.springer.com/article/10.1186/s40536-026-00307-9
-- Sideridis, G., & Alghamdi, M. (2026). Diagnosing ceiling effects and unstable nonlinearity in short ordinal scales: A TIMSS 2023 application. *Behavioral Sciences*. https://doi.org/10.3390/bs16091485
+- Rubin, D. B. (2003). Nested multiple imputation of NMES via partially incompatible MCMC. *Statistica Neerlandica, 57*(1), 3–18.
+- van Buuren, S. (2018). *Flexible imputation of missing data* (2nd ed.). Chapman and Hall/CRC. https://doi.org/10.1201/9780429492259
+- von Hippel, P. T. (2020). How many imputations do you need? A two-stage calculation using a quadratic rule. *Sociological Methods & Research, 49*(3), 699–718. https://doi.org/10.1177/0049124117747303
+- Weirich, S., Haag, N., Hecht, M., Böhme, K., Siegle, T., & Lüdtke, O. (2014). Nested multiple imputation in large-scale assessments. *Large-scale Assessments in Education, 2*, Article 9.
+
+**Substantive literature**
+
+- Gustafsson, J.-E., Nilsen, T., & Hansen, K. Y. (2018). School characteristics moderating the relation between student socio-economic status and mathematics achievement in grade 8: Evidence from 50 countries in TIMSS 2011. *Studies in Educational Evaluation, 57*, 16–30. https://doi.org/10.1016/j.stueduc.2016.09.004
+
+The full reference lists are at the end of notebooks 02 and 03.
 
 ---
 
 ## 12. License
 
-![License](https://img.shields.io/github/license/nalpako2027/telco_customer_churn_prediction_simulation?style=for-the-badge)
+`[UPDATE: add a LICENSE file to the repository, then replace the repository name in the badge]`
+
+![License](https://img.shields.io/github/license/nalpako2027/REPO-NAME?style=for-the-badge)
+
+The license covers the code only. The TIMSS data belong to IEA and follow IEA's terms of use.
+
+---
 
 ## 13. 👤 Author / Attribution
-Orhan KAPLAN, PhD
 
+Orhan KAPLAN, PhD
