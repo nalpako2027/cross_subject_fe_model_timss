@@ -170,7 +170,6 @@ Y_{ist} = \beta\,C_{ist} + \gamma\,(C_{ist} \times SES_i) + \delta\,K_{ist} + \l
 
 ## 5. 📊 Key Findings & Model Performance
 
-> ⚠️ **`[UPDATE]` Standard errors, confidence intervals and p-values in this section are provisional.** TIMSS 2023 uses two jackknife replicates per sampling zone, and the current notebooks generate one. The sampling part of the standard errors is therefore too small, by a factor of about √2. Coefficients and means are not affected. Rerun notebooks 01–03 with both replicates, update the tables and figures, and delete this note.
 
 ### 5.1 Descriptive results
 
@@ -214,15 +213,15 @@ Y_{ist} = \beta\,C_{ist} + \gamma\,(C_{ist} \times SES_i) + \delta\,K_{ist} + \l
 
 | Model | Clarity β (SE) | 95% CI | p | Clarity × SES γ (SE) | p |
 |---|---:|:---:|---:|---:|---:|
-| M1 First difference: mathematics | 0.003 (0.007) | −0.010, 0.016 | .669 | 0.002 (0.007) | .775 |
-| M1 First difference: science | **0.036 (0.005)** | 0.025, 0.046 | <.001 | −0.001 (0.005) | .880 |
-| M2 Cross-subject | 0.011 (0.007) | −0.002, 0.024 | .089 | −0.003 (0.007) | .604 |
-| **M3 Double difference (main)** | −0.001 (0.007) | −0.015, 0.012 | .834 | 0.000 (0.006) | .975 |
-| M4 Lagged cross-subject | 0.004 (0.011) | −0.018, 0.026 | .717 | −0.005 (0.007) | .417 |
+| M1 First difference: mathematics | 0.003 (0.009) | −0.014, 0.020 | .742 | 0.002 (0.008) | .817 |
+| M1 First difference: science | **0.036 (0.007)** | 0.021, 0.050 | <.001 | −0.001 (0.006) | .909 |
+| M2 Cross-subject | 0.011 (0.009) | −0.006, 0.028 | .187 | −0.003 (0.008) | .683 |
+| **M3 Double difference (main)** | −0.001 (0.008) | −0.017, 0.014 | .859 | 0.000 (0.007) | .980 |
+| M4 Lagged cross-subject | 0.004 (0.013) | −0.021, 0.029 | .748 | −0.005 (0.009) | .526 |
 
 - **RQ1: no robust effect of perceived clarity on learning.** The only significant estimate is M1 for science, the model that leaves the most confounding in. It shrinks to near zero once the cross-subject design removes what a student shares across subjects.
 - **RQ2: no difference by SES.** The interaction is near zero in every model.
-- **In practical terms,** moving a student from the 25th to the 75th percentile of perceived clarity (about 1.35 SD) goes with essentially no change in achievement in M3. The upper end of the current interval implies at most about 1.6 TIMSS points in mathematics `[UPDATE]`.
+- **In practical terms,** moving a student from the 25th to the 75th percentile of perceived clarity (about 1.35 SD) goes with essentially no change in achievement in M3. The upper end of the 95% confidence interval implies at most about 1.9 TIMSS points in mathematics.
 
 ![Figure 6. Clarity estimates across models](figures/fig6_coefficient_plot.png)
 
@@ -238,20 +237,20 @@ Y_{ist} = \beta\,C_{ist} + \gamma\,(C_{ist} \times SES_i) + \delta\,K_{ist} + \l
 
 | Version | Estimate (SE) | 95% CI | p |
 |---|---:|:---:|---:|
-| Without controlling the 2023 clarity gap | 0.052 (0.045) | −0.036, 0.140 | .249 |
-| Controlling the 2023 clarity gap | **0.164 (0.034)** | 0.097, 0.231 | <.001 |
+| Without controlling the 2023 clarity gap | 0.052 (0.052) | −0.050, 0.154 | .321 |
+| Controlling the 2023 clarity gap | **0.164 (0.039)** | 0.087, 0.241 | <.001 |
 
 **Table 4. Robustness checks**
 
 | Check | Model | n | Estimate (SE) | 95% CI | p |
 |---|---|---:|---:|:---:|---:|
-| Without confidence | M1 Mathematics | 4,410 | 0.004 (0.007) | −0.010, 0.017 | .591 |
-| Without confidence | M1 Science | 4,410 | 0.038 (0.005) | 0.027, 0.048 | <.001 |
-| Without confidence | M2 | 4,410 | **0.061 (0.008)** | 0.046, 0.076 | <.001 |
-| Without confidence | M3 | 4,410 | 0.003 (0.007) | −0.010, 0.016 | .624 |
-| Excluding students at the ceiling | M2 | 3,422 | 0.009 (0.007) | −0.005, 0.023 | .227 |
-| Excluding students at the ceiling | M3 | 3,422 | 0.000 (0.007) | −0.013, 0.013 | .998 |
-| Equal effect in both subjects (clarity × mathematics) | M2 | 4,410 | −0.001 (0.009) | −0.018, 0.017 | .951 |
+| Without confidence | M1 Mathematics | 4,410 | 0.004 (0.009) | −0.014, 0.021 | .679 |
+| Without confidence | M1 Science | 4,410 | 0.038 (0.007) | 0.024, 0.052 | <.001 |
+| Without confidence | M2 | 4,410 | **0.061 (0.010)** | 0.042, 0.080 | <.001 |
+| Without confidence | M3 | 4,410 | 0.003 (0.008) | −0.012, 0.019 | .679 |
+| Excluding students at the ceiling | M2 | 3,422 | 0.009 (0.010) | −0.010, 0.028 | .359 |
+| Excluding students at the ceiling | M3 | 3,422 | 0.000 (0.008) | −0.016, 0.016 | .998 |
+| Equal effect in both subjects (clarity × mathematics) | M2 | 4,410 | −0.001 (0.011) | −0.022, 0.021 | .960 |
 
 - **(a) Reverse influence: suggestive evidence.** Among students with the same 2023 clarity gap, those who did better in one subject later rated its instruction as clearer. The evidence is not conclusive, because the uncontrolled estimate is not significant and the 2023 clarity gap is a noisy control.
 - **(b) Confidence: overlaps with clarity.** Without confidence, the M2 estimate rises from 0.011 to 0.061, but M3 stays at zero. The M2 increase therefore likely reflects a stable view of oneself as "a math person" or "a science person".
