@@ -279,7 +279,7 @@ Ratings also raise a question of **construct validity**: whether a measure repre
 Organizations that use ratings to evaluate people could take five steps:
 
 - **Do not rely on ratings alone.** Pair them with evidence the rater does not control, such as quality-scored support calls, mystery shopper visits, or customer retention.
-- **Use the average rating from others served by the same person,** so that one person's good or bad outcome has little influence.
+- **Use the average rating from others served by the same person,** so that one person's good or bad outcome has little influence. This does not remove bias shared by the whole group, so it works best together with independent evidence.
 - **Compare perspectives.** A large gap between a manager's self-rating and the team's rating is a reason to look closer, not proof that either is right.
 - **Use alternative measurement and evaluation methods.** Score specific behaviors with a standard rubric, collect ratings before the outcome is known, and, where possible, test a change such as manager coaching with a randomized pilot (A/B test).
 - **Check for reverse causality before using a rating as a performance metric.** Test whether past results predict later ratings, and measure growth from each person's own starting point.
@@ -368,7 +368,7 @@ Data files (`.csv` and `.parquet` inputs) are created locally and are not part o
 1. **The estimates are not experimental.** The design removes stable and shared confounders, but not subject-specific changes. For example, a new mathematics teacher can affect both clarity and achievement.
 2. **Strict exogeneity may not hold.** The feedback check suggests that past achievement influences later clarity. If so, M3 is biased downward and may hide a small positive effect. With only two-waves panel data, this cannot be tested directly.
 3. **Measurement error can hide an effect.** The mathematics–science clarity gap is almost unrelated from one year to the next (implied correlation of about 0.08), and differencing makes this kind of error worse (Griliches & Hausman, 1986). The result means that *no effect could be detected with these measures*, not that clarity has no effect.
-4. **Clarity is self-reported.** It reflects both the teaching and the student's perception.
+4. **Clarity is student-reported.** The scale measures how clear students perceive the instruction to be, not how clear it actually is. Student ratings may also be influenced by achievement, confidence, or general attitude toward the subject. Because no other measure of clarity was available, mono-method bias may exist (Shadish et al., 2002).
 5. **Clarity has a ceiling.** The estimates come mainly from students below the scale maximum.
 6. **The imputation model is approximate.** It uses only the first plausible value, imputes the school variable at the student level (this affects only M1), and assumes data are missing at random. The plausible values are also the same in every imputed dataset, so the nested combining rules are an approximation.
 7. **Achievement was scaled jointly.** TIMSS estimated achievement for both years together, using questionnaire information from both years (Fishbein et al., 2025). This may create some correlation between changes in achievement and changes in the context scales.
@@ -376,10 +376,11 @@ Data files (`.csv` and `.parquet` inputs) are created locally and are not part o
 
 **Further recommendations**
 
-- Repeat the analysis with the Grades 4–5 cohort.
-- Use the average clarity rating of a student's classmates instead of the student's own rating, if class identifiers are available in both years.
-- Compare student ratings with other measures of teaching, such as classroom observation.
-- Add a third year if one becomes available, which would allow a direct test of strict exogeneity.
+- Follow the same students over more waves. Two waves give only limited support for causal claims. Additional waves would provide stronger evidence on temporal order, separate lasting changes in perceived clarity from short-term noise, and allow a test of strict exogeneity by adding future clarity to the model as a lead (Wooldridge, 2010).
+- Repeat the analysis with the Grades 4–5 cohort to examine whether the link between perceived clarity and achievement differs at an earlier developmental stage. 
+- Use the average clarity rating of a student's classmates instead of the student's own rating, if class identifiers are available in both years. This reduces individual bias but not bias shared by the whole class, so it should be combined with an independent measure, such as classroom observation.
+- Compare student ratings with other measures of teaching clarity, such as classroom observation, expert-scored lesson videos and lesson materials, and teachers' own ratings. Agreement across methods would support the construct validity of student ratings, while disagreement would show where perception and actual clarity differ.
+
 
 ---
 
