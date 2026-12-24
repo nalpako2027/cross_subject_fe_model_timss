@@ -98,14 +98,10 @@ Notebook 01 merges and weights all three Grade 8–9 countries. Only Korea is ca
 
 ### 4.1 Pipeline
 
-1. **Merge and weight (notebook 01).** Merge student and school files, check the merge, and generate jackknife (JRR) replicate weights separately for each country.
+1. **Merge and weight (notebook 01).** Merge student and school files, check the merge, and generate jackknife (JRR) replicate weights separately for each country (two replicates per sampling zone; 176 for Korea).
 2. **Clean and impute (notebook 02).** Impute missing values in wide format with multiple imputation by chained equations and predictive mean matching (MICE-PMM), so that each year can inform the other (van Buuren, 2018). Settings: 25 imputed datasets, 10 burn-in iterations, 5 donors. The largest number recommended by von Hippel's (2020) rule was 8. The function is available as a separate package: [mice_imputation_diagnostics_helper](https://github.com/nalpako2027/mice_imputation_diagnostics_helper).
 3. **Reshape (notebooks 02 and 03).** Build a student × subject × wave stack with four rows per student (17,640 rows per imputed dataset).
 4. **Estimate and combine (notebook 03).** Fit every model on 25 imputed datasets × 5 plausible values with the total student weight. Sampling variance comes from the replicate weights (Fishbein et al., 2024). Results are combined with nested multiple-imputation rules (Rubin, 2003; Weirich et al., 2014).
-
-<!-- [UPDATE] Optional figure from notebook 02 (trace plots or observed vs. imputed densities). Notebook 02 does not save its figures yet. After saving one, use:
-![Imputation diagnostics](figures/YOUR_FILE_NAME.png)
--->
 
 ### 4.2 Specification ladder
 
@@ -169,7 +165,6 @@ Y_{ist} = \beta\,C_{ist} + \gamma\,(C_{ist} \times SES_i) + \delta\,K_{ist} + \l
 ---
 
 ## 5. 📊 Key Findings & Model Performance
-
 
 ### 5.1 Descriptive results
 
@@ -275,7 +270,7 @@ The first two answers come from this study. The third is a possible extension to
 
 ## 7. ⚙️ Requirements
 
-Python with the packages below. `[UPDATE: confirm the versions with pip freeze]`
+Python with the packages below.
 
 | Package | Version | Used for |
 |---|---|---|
@@ -284,13 +279,13 @@ Python with the packages below. `[UPDATE: confirm the versions with pip freeze]`
 | numpy | 2.3.5 | Batched weighted least squares |
 | pyarrow | 21.0.0 | Reading and writing Parquet files |
 | scikit-learn | 1.7.2 | PMM donor search, robust outlier detection |
-| scipy | `[UPDATE]` | Statistical distributions |
-| statsmodels | `[UPDATE]` | Weighted descriptive statistics |
+| scipy | 1.16.3 | Statistical distributions |
+| statsmodels | 0.14.5 | Weighted descriptive statistics |
 | matplotlib | 3.10.6 | Figures |
 | seaborn | 0.13.2 | Figures |
-| adjustText | `[UPDATE]` | Labels in the influx–outflux plot |
-| tabulate | `[UPDATE]` | Printed tables |
-| jupyter | `[UPDATE]` | Running the notebooks |
+| adjustText | 1.4.0 | Labels in the influx–outflux plot |
+| tabulate | 0.9.0 | Printed tables |
+| jupyter | 1.1.1 | Running the notebooks |
 
 The IEA IDB Analyzer is also needed to prepare the raw files.
 
@@ -298,7 +293,7 @@ The IEA IDB Analyzer is also needed to prepare the raw files.
 
 ## 8. ▶️ How to Reproduce
 
-1. **Clone the repository and install the packages.** `cross_subject_fe_model_timss`
+1. **Clone the repository and install the packages.**
 
    ```bash
    git clone https://github.com/nalpako2027/cross_subject_fe_model_timss.git
@@ -325,6 +320,9 @@ The imputation uses a fixed random seed (1234).
 ```text
 .
 ├── README.md
+├── LICENSE
+├── .gitignore
+├── Executive_Summary.pdf                           # Short summary for non-technical readers
 ├── 01_merge_and_rweights.ipynb                     # Merge files, replicate weights, scope decision
 ├── 02_multicountry_data_cleaning_imputation.ipynb  # Clean, impute (MICE-PMM), reshape to panel (Korea)
 ├── 03_cross_subject_fixed_effects.ipynb            # Models M1–M4, assumption and robustness checks
@@ -339,7 +337,8 @@ The imputation uses a fixed random seed (1234).
 │   └── fig9_residuals_m3.png
 └── results/
     ├── model_results.csv                           # Key coefficients from all models
-    └── model_results_full.csv        # All coefficients from all models```
+    └── model_results_full.csv                      # All coefficients from all models
+```
 
 Data files (`.csv` and `.parquet` inputs) are created locally and are not part of the repository.
 
