@@ -340,8 +340,7 @@ The imputation uses a fixed random seed (1234).
 │   └── fig9_residuals_m3.png
 └── results/
     ├── model_results.csv                           # Key coefficients from all models
-    └── [UPDATE: name of the full table].csv        # All coefficients from all models
-```
+    └── model_results_full.csv        # All coefficients from all models```
 
 Data files (`.csv` and `.parquet` inputs) are created locally and are not part of the repository.
 
@@ -402,8 +401,6 @@ The full reference lists are at the end of notebooks 02 and 03.
 ---
 
 ## 12. License
-
-`[UPDATE: add a LICENSE file to the repository, then replace the repository name in the badge]`
 
 ![License](https://img.shields.io/github/license/nalpako2027/cross_subject_fe_model_timss?style=for-the-badge)
 
